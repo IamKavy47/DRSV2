@@ -1,0 +1,251 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "highlight.js/styles/atom-one-light.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DRS — Claude-inspired warm neutral palette.
+ * Warm off-white background, soft beige panels, orange accent, dark text.
+ */
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Warm off-white canvas */
+  --background: oklch(0.985 0.008 85);
+  --foreground: oklch(0.24 0.015 60);
+
+  /* Soft beige panels */
+  --card: oklch(0.97 0.012 85);
+  --card-foreground: oklch(0.24 0.015 60);
+  --popover: oklch(0.99 0.006 85);
+  --popover-foreground: oklch(0.24 0.015 60);
+
+  /* Orange accent (Claude's warm coral) */
+  --primary: oklch(0.68 0.16 42);
+  --primary-foreground: oklch(0.99 0.005 85);
+
+  --secondary: oklch(0.945 0.014 80);
+  --secondary-foreground: oklch(0.28 0.02 60);
+
+  --muted: oklch(0.955 0.01 82);
+  --muted-foreground: oklch(0.52 0.02 60);
+
+  --accent: oklch(0.94 0.02 70);
+  --accent-foreground: oklch(0.28 0.02 60);
+
+  --destructive: oklch(0.58 0.19 27);
+  --destructive-foreground: oklch(0.99 0.005 85);
+
+  --border: oklch(0.9 0.012 75);
+  --input: oklch(0.92 0.012 75);
+  --ring: oklch(0.68 0.16 42 / 40%);
+
+  --chart-1: oklch(0.68 0.16 42);
+  --chart-2: oklch(0.62 0.09 180);
+  --chart-3: oklch(0.55 0.12 260);
+  --chart-4: oklch(0.72 0.14 90);
+  --chart-5: oklch(0.6 0.15 340);
+
+  --sidebar: oklch(0.965 0.014 82);
+  --sidebar-foreground: oklch(0.3 0.015 60);
+  --sidebar-primary: oklch(0.68 0.16 42);
+  --sidebar-primary-foreground: oklch(0.99 0.005 85);
+  --sidebar-accent: oklch(0.93 0.018 78);
+  --sidebar-accent-foreground: oklch(0.28 0.02 60);
+  --sidebar-border: oklch(0.9 0.012 75);
+  --sidebar-ring: oklch(0.68 0.16 42 / 40%);
+}
+
+.dark {
+  --background: oklch(0.19 0.012 60);
+  --foreground: oklch(0.94 0.008 85);
+  --card: oklch(0.23 0.012 60);
+  --card-foreground: oklch(0.94 0.008 85);
+  --popover: oklch(0.23 0.012 60);
+  --popover-foreground: oklch(0.94 0.008 85);
+  --primary: oklch(0.72 0.16 42);
+  --primary-foreground: oklch(0.15 0.01 60);
+  --secondary: oklch(0.27 0.012 60);
+  --secondary-foreground: oklch(0.94 0.008 85);
+  --muted: oklch(0.27 0.012 60);
+  --muted-foreground: oklch(0.7 0.012 75);
+  --accent: oklch(0.3 0.018 65);
+  --accent-foreground: oklch(0.94 0.008 85);
+  --destructive: oklch(0.65 0.19 27);
+  --destructive-foreground: oklch(0.99 0.005 85);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.72 0.16 42 / 50%);
+  --sidebar: oklch(0.21 0.012 60);
+  --sidebar-foreground: oklch(0.9 0.008 85);
+  --sidebar-primary: oklch(0.72 0.16 42);
+  --sidebar-primary-foreground: oklch(0.15 0.01 60);
+  --sidebar-accent: oklch(0.27 0.012 60);
+  --sidebar-accent-foreground: oklch(0.94 0.008 85);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.72 0.16 42 / 50%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@utility prose-research {
+  color: var(--color-foreground);
+  line-height: 1.7;
+  font-size: 0.975rem;
+
+  & h1, & h2, & h3, & h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground);
+    margin-top: 1.75em;
+    margin-bottom: 0.6em;
+  }
+  & h1 { font-size: 1.7rem; }
+  & h2 { font-size: 1.35rem; }
+  & h3 { font-size: 1.1rem; }
+  & p { margin: 0.8em 0; }
+  & a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  & ul, & ol { padding-left: 1.4em; margin: 0.7em 0; }
+  & li { margin: 0.3em 0; }
+  & strong { font-weight: 600; color: var(--color-foreground); }
+  & blockquote {
+    border-left: 3px solid var(--color-primary);
+    padding: 0.2em 0 0.2em 1em;
+    margin: 1em 0;
+    color: var(--color-muted-foreground);
+    font-style: italic;
+  }
+  & code {
+    background: var(--color-muted);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.88em;
+    font-family: var(--font-mono);
+  }
+  & pre {
+    background: oklch(0.97 0.008 82);
+    border: 1px solid var(--color-border);
+    padding: 1em;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 1em 0;
+    font-size: 0.85em;
+  }
+  & pre code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+    font-size: 0.9em;
+  }
+  & th, & td {
+    border: 1px solid var(--color-border);
+    padding: 0.6em 0.8em;
+    text-align: left;
+  }
+  & th {
+    background: var(--color-muted);
+    font-weight: 600;
+  }
+  & hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 2em 0;
+  }
+  & img {
+    border-radius: 8px;
+    margin: 1em 0;
+  }
+}
+
+/* Custom scrollbar — subtle */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: oklch(0.85 0.012 75);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.75 0.02 70);
+  background-clip: content-box;
+  border: 2px solid transparent;
+}
