@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "A Claude-inspired research app powered by LangGraph, Mistral, and MCP tools.",
+          "A Claude-inspired research app powered by LangGraph, Gemini, and MCP tools.",
       },
     ],
   }),

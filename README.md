@@ -35,7 +35,7 @@ A premium, Claude-inspired AI research application that runs a multi-step agenti
 **Backend**
 - Python 3.12 + FastAPI + `uv`
 - LangGraph (with `MemorySaver` checkpointing + `interrupt()` for HITL)
-- LangChain + `langchain-mistralai` (Mistral LLM)
+- LangChain + `langchain-google-genai` (Google Gemini)
 - `langchain-mcp-adapters` → `MultiServerMCPClient` over `streamable_http`
 - `sse-starlette` for streaming
 
@@ -136,7 +136,8 @@ cd mcpserver
 ```bash
 cd backend
 uv sync
-export MISTRAL_API_KEY=sk-...
+export GOOGLE_API_KEY=...
+export MODEL=gemini-3.5-flash-lite
 export MCP_URL=http://localhost:8000/mcp
 uv run uvicorn app.main:app --port 8001
 ```
@@ -156,7 +157,7 @@ Open the app → **Settings** → set **Backend stream URL** to `http://localhos
 ├── backend/
 │   ├── app/
 │   │   ├── main.py              # FastAPI app + CORS
-│   │   ├── config.py            # settings (MISTRAL_API_KEY, MCP_URL, CORS)
+│   │   ├── config.py            # settings (GOOGLE_API_KEY, MCP_URL, CORS)
 │   │   ├── api/research.py      # SSE endpoint + approval resume
 │   │   ├── agents/
 │   │   │   ├── state.py         # ResearchState (TypedDict)
@@ -237,7 +238,7 @@ ss -tlnp | grep -E '8000|8001'
 - [ ] Swap `MemorySaver` for `SqliteSaver` / `PostgresSaver` for durable threads
 - [ ] Multi-user auth + per-user thread history in the cloud
 - [ ] Export report as PDF / Notion / Markdown file
-- [ ] Configurable model per node (Mistral / Claude / GPT)
+- [ ] Configurable model per node (Gemini / Claude / GPT)
 - [ ] Tool budgets & cost tracking per run
 
 ---

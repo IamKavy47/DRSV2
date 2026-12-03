@@ -1,6 +1,6 @@
 # DRS Python Backend
 
-FastAPI + LangGraph + Mistral research agent that connects to an existing MCP server for web/wikipedia/arxiv/scraper tools.
+FastAPI + LangGraph + Gemini research agent that connects to an existing MCP server for web/wikipedia/arxiv/scraper tools.
 
 > **Note:** This backend is **not** run by Lovable. Copy the `backend/` directory to your own machine and run it locally (or on your infra), then point the frontend at it via **Settings → Backend stream URL**.
 
@@ -9,15 +9,16 @@ FastAPI + LangGraph + Mistral research agent that connects to an existing MCP se
 - Python 3.12+
 - [uv](https://docs.astral.sh/uv/) installed
 - A running MCP server exposing research tools at `http://localhost:8000/mcp` (streamable_http)
-- `MISTRAL_API_KEY` environment variable
+- `GOOGLE_API_KEY` from [Google AI Studio](https://aistudio.google.com/apikey)
 
 ## Install & run
 
 ```bash
 cd backend
 uv sync
-export MISTRAL_API_KEY=...
+export GOOGLE_API_KEY=...
 export MCP_URL=http://localhost:8000/mcp
+export MODEL=gemini-3.5-flash-lite
 uv run uvicorn app.main:app --reload --port 8001
 ```
 
