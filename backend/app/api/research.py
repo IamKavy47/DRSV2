@@ -11,6 +11,7 @@ from langgraph.types import Command
 from pydantic import BaseModel, Field
 
 from app.agents.graph import build_graph
+from app.config import settings
 
 router = APIRouter(prefix="/api/research", tags=["research"])
 
@@ -40,6 +41,7 @@ async def _run(req: ResearchRequest) -> AsyncIterator[str]:
 
     initial_state: dict[str, Any] = {
         "query": req.query,
+        "model": req.model or settings.model,
         "plan_approved": req.auto_approve,
         "iterations": 0,
         "max_iterations": 2,

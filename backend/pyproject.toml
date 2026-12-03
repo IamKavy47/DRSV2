@@ -1,7 +1,7 @@
 [project]
 name = "drs-backend"
 version = "0.1.0"
-description = "DRS — Deep Research Studio backend (FastAPI + LangGraph + Mistral + MCP)"
+description = "DRS — Deep Research Studio backend (FastAPI + LangGraph + Gemini + MCP)"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115",
@@ -14,7 +14,7 @@ dependencies = [
   "langgraph-checkpoint>=2.0",
   "langchain>=0.3",
   "langchain-core>=0.3",
-  "langchain-mistralai>=0.2",
+  "langchain-google-genai>=2.0",
   "langchain-mcp-adapters>=0.1",
   "httpx>=0.27",
 ]

@@ -54,7 +54,7 @@ export function SettingsDialog({ open, onOpenChange }: Props) {
               id="model"
               value={settings.model}
               onChange={(e) => updateSettings({ model: e.target.value })}
-              placeholder="mistral-large-latest"
+              placeholder="gemini-3.5-flash-lite"
             />
           </div>
 

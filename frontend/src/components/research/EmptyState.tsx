@@ -4,7 +4,7 @@ import { Sparkles } from "lucide-react";
 const SUGGESTIONS = [
   "Latest breakthroughs in fusion energy",
   "Explain retrieval-augmented generation with sources",
-  "Compare Mistral vs Llama 3 for research tasks",
+  "Compare Gemini vs Llama 3 for research tasks",
   "State of quantum computing in 2025",
 ];
 

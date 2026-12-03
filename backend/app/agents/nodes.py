@@ -6,7 +6,7 @@ import uuid
 from typing import Any
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
-from langchain_mistralai import ChatMistralAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.prebuilt import create_react_agent
 from langgraph.types import interrupt
 
@@ -22,16 +22,18 @@ from app.prompts import (
 )
 
 
-def _llm(temperature: float = 0.2) -> ChatMistralAI:
-    return ChatMistralAI(
-        model=settings.model,
+def _llm(
+    temperature: float = 0.2, model: str | None = None
+) -> ChatGoogleGenerativeAI:
+    return ChatGoogleGenerativeAI(
+        model=model or settings.model,
         temperature=temperature,
-        api_key=settings.mistral_api_key,
+        google_api_key=settings.google_api_key,
     )
 
 
 async def planner_node(state: ResearchState) -> dict[str, Any]:
-    llm = _llm(0.3)
+    llm = _llm(0.3, state.get("model"))
     resp = await llm.ainvoke(
         [
             SystemMessage(content=PLANNER_SYSTEM),
@@ -60,7 +62,7 @@ async def human_approval_node(state: ResearchState) -> dict[str, Any]:
 
 async def research_node(state: ResearchState) -> dict[str, Any]:
     tools = await get_mcp_tools()
-    llm = _llm(0.2)
+    llm = _llm(0.2, state.get("model"))
     agent = create_react_agent(llm, tools)
 
     prompt = (
@@ -125,7 +127,7 @@ def _extract_urls(text: str) -> list[str]:
 
 
 async def fact_check_node(state: ResearchState) -> dict[str, Any]:
-    llm = _llm(0.1)
+    llm = _llm(0.1, state.get("model"))
     notes = "\n\n".join(state.get("research_notes", []))
     resp = await llm.ainvoke(
         [
@@ -137,7 +139,7 @@ async def fact_check_node(state: ResearchState) -> dict[str, Any]:
 
 
 async def reflection_node(state: ResearchState) -> dict[str, Any]:
-    llm = _llm(0)
+    llm = _llm(0, state.get("model"))
     iterations = state.get("iterations", 0) + 1
     max_iter = state.get("max_iterations", 2)
 
@@ -169,7 +171,7 @@ async def reflection_node(state: ResearchState) -> dict[str, Any]:
 
 
 async def writer_node(state: ResearchState) -> dict[str, Any]:
-    llm = _llm(0.4)
+    llm = _llm(0.4, state.get("model"))
     notes = "\n\n".join(state.get("research_notes", []))
     cites = state.get("citations", [])
     cites_text = "\n".join(

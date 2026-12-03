@@ -16,6 +16,7 @@ class Citation(TypedDict, total=False):
 
 class ResearchState(TypedDict, total=False):
     query: str
+    model: str
     messages: Annotated[list, add_messages]
     plan: str
     plan_approved: bool

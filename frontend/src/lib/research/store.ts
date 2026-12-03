@@ -36,7 +36,7 @@ interface ResearchStore {
 
 const defaultSettings: Settings = {
   backendUrl: "http://localhost:8001/api/research/stream",
-  model: "mistral-large-latest",
+  model: "gemini-3.5-flash-lite",
   autoApprovePlan: false,
 };
 
@@ -119,6 +119,9 @@ export const useResearchStore = create<ResearchStore>()(
         settings: s.settings,
       }),
       onRehydrateStorage: () => (state) => {
+        if (state?.settings.model.startsWith("mistral-")) {
+          state.updateSettings({ model: defaultSettings.model });
+        }
         state?.setHydrated(true);
       },
     },
